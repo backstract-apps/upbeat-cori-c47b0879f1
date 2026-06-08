@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: upbeat-cori-c47b0879f1-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: upbeat-cori-c47b0879f1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

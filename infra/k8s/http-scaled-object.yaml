@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: upbeat-cori-c47b0879f1-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-12264d-coll-3f7ec5c2ca7248eeb0e5d5071c4cb3f3/ # e.g. /infallible-naveen-... upbeat-cori-c47b0879f1/
+  scaleTargetRef:
+    name: upbeat-cori-c47b0879f1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: upbeat-cori-c47b0879f1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
